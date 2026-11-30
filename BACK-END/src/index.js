@@ -1,17 +1,18 @@
 import express from 'express';
 import conexao from './config/database.js';
 import rotas from './rotas.js';
-import cors from 'cors'; //importar o cors para index
+import cors from 'cors';
 
 const app = express();
-app.use(cors()); //habilitar cors no backend
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-//permite que o backend receba dados do formulário html
+app.use(express.static('public')); // <--- Serve o index.html direto em http://localhost:3001/index.html
 app.use(rotas);
 
+
 conexao.query('select 1')
-.then(()=> { //arrow function ()=> substitui function() 
+.then(() => {
     console.log('Banco conectado com sucesso');
 
     app.listen(3001, () => {
