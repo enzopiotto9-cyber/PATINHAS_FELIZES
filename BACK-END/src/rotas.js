@@ -1,10 +1,15 @@
-// IMPORTAR O ROUTER DO EXPRESS
-import { Router } from "express";
+// IMPORTAR O EXPRESS E O ROUTER
+import express, { Router } from "express";
 // IMPORTA A CONEXÃO DO BANCO DE DADOS
 import conexao from './config/database.js';
 
 const router = Router();
 
+// GARANTE QUE O SERVIDOR LEIA FORMULÁRIOS HTML E JSON NESSAS ROTAS
+router.use(express.json());
+router.use(express.urlencoded({ extended: true }));
+
+// ROTA DE TESTE DA API
 router.get("/", async (req, res) => {
     res.json({ mensagem: "API ESTÁ ONLINE" });
 });
@@ -12,19 +17,14 @@ router.get("/", async (req, res) => {
 // ROTA PARA CADASTRAR UM CONTATO NO BANCO
 router.post("/contato", async (req, res) => {
     try {
-        // Campos preenchidos pelo usuário (aceita minúsculo/maiúsculo do formulário HTML)
-        const nome = req.body.nome || req.body.NOME;
-        const email = req.body.email || req.body.EMAIL;
-        const telefone = req.body.telefone || req.body.TELEFONE;
-        const mensagem = req.body.mensagem || req.body.MENSAGEM;
-
+        const{nome,email,telefone,mensagem} = req.body;
+               
         // Campos preenchidos automaticamente
         const empresa_id = 1;
         const tipo = "Contato";
 
-        // Adicionei empresa_id e tipo no INSERT (remova se as colunas não existirem na tabela)
         const [rows] = await conexao.query(
-            "INSERT INTO `contato` (`nome`, `email`, `telefone`, `mensagem`, `empresa_id`, `tipo`) VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO contato (nome, email, telefone, mensagem, empresa_id, tipo) VALUES (?, ?, ?, ?, ?, ?)",
             [nome, email, telefone, mensagem, empresa_id, tipo]
         );
 
