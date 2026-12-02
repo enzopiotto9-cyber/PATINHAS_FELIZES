@@ -7,7 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static('public')); // <--- Serve o index.html direto em http://localhost:3001/index.html
+// app.use(express.static('public')); // <--- Serve o index.html direto em http://localhost:3001/index.html
 app.use(rotas);
 
 

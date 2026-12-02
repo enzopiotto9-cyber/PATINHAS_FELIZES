@@ -393,7 +393,7 @@ body {
     display: inline-block;
     width: 270px;
     border: 1px solid #ddd;
-    border-radius: 30px;
+    border-radius: 5%;
     overflow: hidden;
     font-family: sans-serif;
     text-align: center;
@@ -421,7 +421,7 @@ body {
     display: inline-block;
     width: 230px;
     border: 1px solid #ddd;
-    border-radius: 30px;
+    border-radius: 5%;
     overflow: hidden;
     font-family: sans-serif;
     text-align: center;
@@ -437,6 +437,7 @@ body {
     height: auto;
     /* altura se ajusta à largura, sem cortar */
     display: block;
+
 }
 
 .descrição-e-valor-do-produto {
@@ -1433,3 +1434,18 @@ body {
 
 
 /* Fim da parte Maria.C */
+
+
+.precos-servicos{
+    color: rgb(0, 198, 56);
+    margin-top: 5%;
+    margin-bottom: 5%;
+    font-size: 20px;
+}
+
+.descrição-pioto-produtos{
+    margin-top: 5%;
+    font-size: 20px;
+    margin-left: 5%;
+    margin-right: 5%;
+}
