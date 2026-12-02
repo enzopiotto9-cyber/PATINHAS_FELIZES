@@ -9,59 +9,53 @@ router.get("/", async (req, res) => {
     res.json({ mensagem: "API ESTÁ ONLINE" });
 });
 
-// FUNÇÃO DE CADASTRO (Usada tanto em /cliente quanto em /)
-const cadastrarCliente = async (req, res) => {
+// ROTA PARA CADASTRAR UM CONTATO NO BANCO
+router.post("/contato", async (req, res) => {
     try {
-        // Aceita variações em maiúsculo/minúsculo vindas do HTML
-        const nome = req.body.nome || req.body.NOME || req.body.NOME_COMPLETO || req.body.nome_completo;
-        const endereco = req.body.endereco || req.body.ENDERECO;
-        const cidade = req.body.cidade || req.body.CIDADE;
-        const estado = req.body.estado || req.body.ESTADO;
-        const cep = req.body.cep || req.body.CEP;
+        // Campos preenchidos pelo usuário (aceita minúsculo/maiúsculo do formulário HTML)
+        const nome = req.body.nome || req.body.NOME;
         const email = req.body.email || req.body.EMAIL;
-        const senha = req.body.senha || req.body.SENHA;
-        const cpf = req.body.cpf || req.body.CPF;
+        const telefone = req.body.telefone || req.body.TELEFONE;
+        const mensagem = req.body.mensagem || req.body.MENSAGEM;
 
-        // Se o HTML não enviar 'usuario', cria um automático (até 15 caracteres) para não dar erro no banco
-        const usuario = req.body.usuario || req.body.USUARIO || (email ? email.split("@")[0].slice(0, 15) : cpf.slice(0, 15));
+        // Campos preenchidos automaticamente
+        const empresa_id = 1;
+        const tipo = "Contato";
 
+        // Adicionei empresa_id e tipo no INSERT (remova se as colunas não existirem na tabela)
         const [rows] = await conexao.query(
-            "INSERT INTO `CLIENTE` (`nome`, `endereco`, `cidade`, `estado`, `cep`, `email`, `usuario`, `senha`, `cpf`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            [nome, endereco, cidade, estado, cep, email, usuario, senha, cpf]
+            "INSERT INTO `contato` (`nome`, `email`, `telefone`, `mensagem`, `empresa_id`, `tipo`) VALUES (?, ?, ?, ?, ?, ?)",
+            [nome, email, telefone, mensagem, empresa_id, tipo]
         );
 
         if (rows.affectedRows > 0) {
             res.send(`
-                <h1>Cadastro realizado com sucesso!</h1>
-                <p>O cliente ${nome} foi cadastrado.</p>
-                <a href="http://127.0.0.1:5501/BACK-END/index.html">
+                <h1>Mensagem enviada com sucesso!</h1>
+                <p>Obrigado pelo contato, ${nome}.</p>
+                <a href="http://127.0.0.1:5501/FRONT-END/contato.html">
                     Voltar ao formulário
                 </a>
             `);
         } else {
-            res.status(400).json({ msg: "Falha ao cadastrar o cliente" });
+            res.status(400).json({ msg: "Falha ao registrar o contato" });
         }
     } catch (error) {
         console.error(error);
         res.status(500).send(`
-            <h1>Erro ao cadastrar</h1>
+            <h1>Erro ao enviar mensagem</h1>
             <p>${error.message}</p>
-            <a href="http://127.0.0.1:5501/BACK-END/index.html">
+            <a href="http://127.0.0.1:5501/FRONT-END/contato.html">
                 Voltar ao formulário
             </a>
         `);
     }
-};
+});
 
-// ROTA PARA CADASTRAR UM CLIENTE NO BANCO (Aceita /cliente e /)
-router.post("/cliente", cadastrarCliente);
-router.post("/", cadastrarCliente);
-
-// ROTA PARA LISTAR TODOS OS CLIENTES DO BANCO
-router.get("/cliente", async (req, res) => {
+// ROTA PARA LISTAR TODOS OS CONTATOS DO BANCO
+router.get("/contato", async (req, res) => {
     try {
         const [consulta] = await conexao.query(
-            "SELECT `id`, `nome`, `endereco`, `cidade`, `estado`, `cep`, `email`, `usuario`, `senha`, `cpf`, `data_cadastro`, `data_atualizacao` FROM `CLIENTE`"
+            "SELECT `id`, `nome`, `email`, `telefone`, `mensagem`, `tipo`, `data_cadastro` FROM `contato`"
         );
         res.json(consulta);
     } catch (error) {
@@ -69,65 +63,61 @@ router.get("/cliente", async (req, res) => {
     }
 });
 
-// LISTAR CLIENTE POR ID
-router.get("/cliente/:id", async (req, res) => {
+// LISTAR CONTATO POR ID
+router.get("/contato/:id", async (req, res) => {
     try {
         const { id } = req.params;
 
         const [consulta] = await conexao.query(
-            "SELECT `id`, `nome`, `endereco`, `cidade`, `estado`, `cep`, `email`, `usuario`, `senha`, `cpf`, `data_cadastro`, `data_atualizacao` FROM `CLIENTE` WHERE `id` = ?",
+            "SELECT `id`, `nome`, `email`, `telefone`, `mensagem`, `tipo`, `data_cadastro` FROM `contato` WHERE `id` = ?",
             [id]
         );
 
         if (consulta.length > 0) {
             res.json(consulta[0]);
         } else {
-            res.status(404).json({ msg: "Cliente não existe" });
+            res.status(404).json({ msg: "Contato não encontrado" });
         }
     } catch (error) {
         res.status(500).json({ erro: error.message });
     }
 });
 
-// ROTA PARA ATUALIZAR UM CLIENTE NO BANCO DE DADOS
-router.put("/cliente/:id", async (req, res) => {
+// ROTA PARA ATUALIZAR UM CONTATO NO BANCO DE DADOS
+router.put("/contato/:id", async (req, res) => {
     try {
         const { id } = req.params;
-        const nome = req.body.nome || req.body.NOME || req.body.NOME_COMPLETO || req.body.nome_completo;
-        const endereco = req.body.endereco || req.body.ENDERECO;
-        const cidade = req.body.cidade || req.body.CIDADE;
-        const estado = req.body.estado || req.body.ESTADO;
-        const cep = req.body.cep || req.body.CEP;
+        const nome = req.body.nome || req.body.NOME;
         const email = req.body.email || req.body.EMAIL;
-        const senha = req.body.senha || req.body.SENHA;
-        const cpf = req.body.cpf || req.body.CPF;
+        const telefone = req.body.telefone || req.body.TELEFONE;
+        const mensagem = req.body.mensagem || req.body.MENSAGEM;
 
         const [atualizar] = await conexao.query(
-            "UPDATE `CLIENTE` SET `nome` = ?, `endereco` = ?, `cidade` = ?, `estado` = ?, `cep` = ?, `email` = ?, `senha` = ?, `cpf` = ? WHERE `id` = ?",
-            [nome, endereco, cidade, estado, cep, email, senha, cpf, id]
+            "UPDATE `contato` SET `nome` = ?, `email` = ?, `telefone` = ?, `mensagem` = ? WHERE `id` = ?",
+            [nome, email, telefone, mensagem, id]
         );
 
         if (atualizar.affectedRows > 0) {
-            res.json({ msg: "Cliente atualizado com sucesso" });
+            res.json({ msg: "Contato atualizado com sucesso" });
         } else {
-            res.status(404).json({ msg: "Falha ao atualizar o cliente" });
+            res.status(404).json({ msg: "Falha ao atualizar o contato" });
         }
     } catch (error) {
         res.status(500).json({ erro: error.message });
     }
 });
 
-// ROTA PARA DELETAR UM CLIENTE
-router.delete("/cliente/:id", async (req, res) => {
+// ROTA PARA DELETAR UM CONTATO
+router.delete("/contato/:id", async (req, res) => {
     try {
         const { id } = req.params;
 
-        const [resultado] = await conexao.query("DELETE FROM `CLIENTE` WHERE `id` = ?", [id]);
+        const [resultado] = await conexao.query("DELETE FROM `contato` WHERE `id` = ?", [id]);
 
         if (resultado.affectedRows > 0) {
-            res.json({ msg: "Cliente deletado com sucesso" });
+            res.json({ msg: "Contato deletado com sucesso" });
         } else {
-            res.status(404).json({ msg: "Falha ao deletar o cliente" });
+            res.status(404).json({ msg: "Falha ao deletar o contato" });
         }
     } catch (error) {
         res.status(500).json({ erro: error.message });
