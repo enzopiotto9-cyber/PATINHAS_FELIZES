@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Entre em contato conosco">
+    <meta name="keywords" content="Página Contato">
+    <meta name="author" content="Maria Clara">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="  " type="image/x-icon">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="shortcut icon" href="img/patinhas_felizes_logo.ico" type="image/x-icon">
+    <title>Entre em Contato</title>
+
+</head>
+
+<body class="body-mc">
+    <script src="./js/chatbot.js" defer></script>
+    <div class="parent-container-mc">
+        <img width="40px" height="40px" src="img/Icone_de_acessibilidade.png" alt="acessibilidade">
+    </div>
+
+    <div class="banner">
+        <div class="banner-logo">
+            <img src="img/patinhas-felizes-logo.png" alt="Logo Patinhas Felizes">
+        </div>
+
+        <div class="banner-separador"></div>
+
+        <div class="banner-texto">
+            <p class="banner-titulo">PATINHAS FELIZES</p>
+            <p class="banner-subtitulo">CONTATOS</p>
+        </div>
+
+        <div class="banner-listras">
+            <div class="listra"></div>
+            <div class="listra"></div>
+            <div class="listra"></div>
+            <div class="listra"></div>
+            <div class="listra"></div>
+        </div>
+
+
+        <div class="banner-foto">
+            <img src="img/imagem_logo_dogs.png" alt="">
+        </div>
+    </div>
+
+    <nav class="mariac-menu">
+        <ul class="lista">
+            <li><a href="./index.html"><i class="fa-solid fa-house"></i>Home</a></li>
+            <li><a href="./servicos.html"><i class="fa-solid fa-truck-fast"></i> Serviços</a></li>
+            <li><a href="./galeria.html"><i class="fa-solid fa-comments"></i>Galeria</a></li>
+            <li><a href="./contato.html" class="ativo"><i class="fa-solid fa-phone"></i>Contatos</a></li>
+        </ul>
+
+    </nav>
+    <header class="mariac-cabecalho-contato">
+        <h1>Entre em Contato</h1>
+        <h2>Sua opinião e o bem-estar do seu pet importam muito para nós.</h2>
+    </header>
+    <div class="mariac-retangulo">
+        <form action="http://localhost:3001/contato" method="post">
+            <div class="input-nome form-row">
+                <img width="40" height="40px" src="img/nome-icone.png" alt="Icone Nome">
+                <label for="nome">Nome</label>
+                <input name="nome" id="nome" type="text" placeholder="Digite seu Nome" required>
+            </div>
+
+            <div class="input-email form-row">
+                <img width="50" height="50px" src="img/Email-Icone.png" alt="Icone Email">
+                <label for="email">Email</label>
+                <input name="email" id="email" type="email" placeholder="Digite seu Email" required>
+            </div>
+
+            <div class="input-Telefone form-row">
+                <img width="40" height="40px" src="img/Telefone-icone.png" alt="Icone Telefone">
+                <label for="telefone">Telefone</label>
+                <input name="telefone" id="telefone" type="tel" placeholder="Digite seu Telefone" required>
+            </div>
+
+            <div class="input-Mensagem form-row form-row-mensagem">
+                <img width="40" height="40px" src="img/mensagem-icone.png" alt="Icone Mensagem">
+                <label for="mensagem">Mensagem</label>
+                <textarea name="mensagem" id="mensagem" rows="5" placeholder="Digite sua mensagem" required></textarea>
+            </div>
+
+            <div class="mariac-grupo-botoes">
+                <button class="botao-enviar" type="submit">Enviar</button>
+                <button class="botao-limpar" type="reset">Limpar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="mariac-icones">
+        <div>
+            <img width="40" height="40px" src="img/frete-icone.png" alt="Frete Gratis">
+            <h3><b>Frete Gratis</b></h3>
+            <p>Envio rápido e acompanhado com código de rastreio.</p>
+        </div>
+        <br>
+        <div>
+            <img width="40" height="40px" src="img/compras-icone.png" alt="Compra Segura">
+            <h3><b>Compra Segura</b></h3>
+            <p>Ambiente seguro para pagamentos online.</p>
+        </div>
+        <br>
+        <div>
+            <img width="40" height="40px" src="img/suporte(1).png" alt="Suporte Profissonal">
+            <h3><b>Suporte Profissonal</b></h3>
+            <p>Equipe de suporte de extrema qualidade a semana toda.</p>
+        </div>
+        <br>
+        <div>
+            <img width="40" height="40px" src="img/Produtos-de-Qualidade.png" alt="Produtos de Qualidade">
+            <h3><b>Produtos de Qualidade</b></h3>
+            <p>Os melhores produtos, das melhores marcas para seu pet.</p>
+        </div>
+        <br>
+    
+        <br>
+        
+    </div>
+    <footer class="rodape-contato">
+        <div class="quem-somos-contato">
+            <h2>Patinhas Felizes</h2>
+            <p>Cuidado e carinho para quem faz parte da família.</p>
+            <p><a href="#">Quem somos...</a></p>
+
+        </div>
+
+        <div class="rede-sociais-mc">
+            <h2>Siga a gente</h2>
+            <div class="rodape-redes-links">
+                <a href="#" aria-label="Instagram Patinhas Felizes">
+                    <img src="img/Icone_instagram.png" alt="Instagram">
+                </a>
+                <a href="#" aria-label="Facebook Patinhas Felizes">
+                    <img src="img/Icone_facebook.png" alt="Facebook">
+                </a>
+            </div>
+        </div>
+
+        <div class="voltar-produtos-contato">
+            <h2>Conheça</h2>
+            <a href="#">Produtos</a>
+        </div>
+
+        <div class="paginas-contato">
+            <h2>Navegue</h2>
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./galeria.html">Galeria</a></li>
+                <li><a href="./Servicos.html">Serviços</a></li>
+                <li><a href="./contato.html">Contato</a></li>
+            </ul>
+        </div>
+
+        <div class="rodape-marca">
+            <img src="./img/patinhas_felizes_logo.ico" alt="Logo Patinhas Felizes" class="img-rodape-contato">
+        </div>
+    </footer>
+
+    </main>
+
+</body>
+
+</html>
