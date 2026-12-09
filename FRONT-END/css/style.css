@@ -1462,5 +1462,12 @@ body {
 }
 
 .destaques-items-pioto-html{
-    
+    display: flex;
+    justify-content: center;
+}
+
+.produtos-items-pioto-html{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
 }
